@@ -1,0 +1,6 @@
+#custom rules
+.terraform*
+terraform.tfstate.backup
+terraform.tfstate*
+*.zip
+.DS_Store

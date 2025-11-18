@@ -1,0 +1,71 @@
+#############HRMS##################
+data "aws_ssm_parameter" "hrms_db_username" {
+  name = "/hrms/db-user"
+}
+data "aws_ssm_parameter" "hrms_db_password" {
+  name            = "/hrms/db-password"
+  with_decryption = true
+}
+
+module "hrms_rds" {
+  source                 = "./modules/aurora-serverless"
+  cust_name              = var.cust_name
+  env                    = var.env
+  engine_mode            = var.engine_mode
+  engine                 = local.rds.hrms.engine
+  engine_version         = local.rds.hrms.engine_version
+  database_name          = local.rds.hrms.database_name
+  cluster_identifier     = local.rds.hrms.cluster_identifier
+  instance_identifier    = local.rds.hrms.instance_identifier
+  port                   = local.rds.hrms.port
+  db_subnet_group_name   = aws_db_subnet_group.aurora_cluster_subnets.name
+  vpc_security_group_ids = aws_security_group.postgres_sg.id
+  master_username        = data.aws_ssm_parameter.hrms_db_username.value
+  master_password        = data.aws_ssm_parameter.hrms_db_password.value
+  min_capacity           = 0.5
+  max_capacity           = 8
+  availability_zones     = var.availability_zones
+  storage_encrypted      = var.storage_encrypted
+  kms_key_id             = var.kms_key_id
+  skip_final_snapshot    = var.skip_final_snapshot
+  deletion_protection    = var.env == "prod" ? true : var.deletion_protection
+
+
+  tags = local.tags
+}
+
+#############RMS###################
+data "aws_ssm_parameter" "rms_db_username" {
+  name = "/rms/db-user"
+}
+data "aws_ssm_parameter" "rms_db_password" {
+  name            = "/rms/db-password"
+  with_decryption = true
+}
+
+module "rms_rds" {
+  source                 = "./modules/aurora-serverless"
+  cust_name              = var.cust_name
+  env                    = var.env
+  engine_mode            = var.engine_mode
+  engine                 = local.rds.rms.engine
+  engine_version         = local.rds.rms.engine_version
+  database_name          = local.rds.rms.database_name
+  cluster_identifier     = local.rds.rms.cluster_identifier
+  instance_identifier    = local.rds.rms.instance_identifier
+  port                   = local.rds.rms.port
+  db_subnet_group_name   = aws_db_subnet_group.aurora_cluster_subnets.name
+  vpc_security_group_ids = aws_security_group.mysql_sg.id
+  master_username        = data.aws_ssm_parameter.rms_db_username.value
+  master_password        = data.aws_ssm_parameter.rms_db_password.value
+  min_capacity           = 0.5
+  max_capacity           = 8
+  availability_zones     = var.availability_zones
+  storage_encrypted      = var.storage_encrypted
+  kms_key_id             = var.kms_key_id
+  skip_final_snapshot    = var.skip_final_snapshot
+  deletion_protection    = var.env == "prod" ? true : var.deletion_protection
+
+
+  tags = local.tags
+}

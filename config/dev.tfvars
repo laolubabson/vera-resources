@@ -1,0 +1,11 @@
+# project                   = "telaEKS"
+# owner                     = "tela"
+region                    = "eu-west-1"
+account_id                = "433557405867"
+deploy_role               = "tela-deployment-role"
+env                       = "dev"
+cust_name                 = "tela"
+private_cidrs              = ["10.94.10.0/24", "10.94.11.0/24"]
+public_cidrs               = ["10.94.0.0/24", "10.94.1.0/24"]
+database_cidrs            =  ["10.94.12.0/24", "10.94.13.0/24"]
+elasticache_subnets       =  ["10.94.14.0/24", "10.94.15.0/24"]

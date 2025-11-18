@@ -1,0 +1,19 @@
+module "redis" {
+  source               = "./modules/elasticache"
+  
+  cluster_name         = "${var.cust_name}-cache"
+  engine               = "redis"
+  node_type            = "cache.t4g.small"
+  num_cache_nodes      = 1
+  parameter_group_name = "default.redis7"
+  subnet_group_name    = aws_elasticache_subnet_group.elasticache_subnet.name
+  security_group_ids   = aws_security_group.redis_sg.id
+  tags                 = local.tags
+}
+
+
+
+
+
+
+
