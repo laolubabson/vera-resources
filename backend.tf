@@ -11,11 +11,11 @@ terraform {
   backend "s3" {
     encrypt = true
 
-    bucket         = "tela-terraform-remote-state"
-    dynamodb_table = "tela-terraform-locks"
+    bucket         = "vera-terraform-remote-state"
+    dynamodb_table = "vera-terraform-locks"
     region         = "eu-west-1"
-    key            = "tela-resources/{{env}}/terraform.tfstate"
-    kms_key_id     = "arn:aws:kms:eu-west-1:463886700031:key/536c03f9-bd3b-49d8-b5d4-770de14f7e21"
+    key            = "vera-resources/{{env}}/terraform.tfstate"
+    kms_key_id     = "arn:aws:kms:eu-west-1:463886600000:key/536c03f9-bd3b-49d8-b5d4-770de14f7e21"
   }
 }
 
@@ -23,8 +23,8 @@ data "terraform_remote_state" "vpc_infra" {
   backend = "s3"
 
   config = {
-    bucket = "tela-terraform-remote-state"
-    key    = "tela-vpc-infra/${var.env}/terraform.tfstate"
+    bucket = "vera-terraform-remote-state"
+    key    = "vera-vpc-infra/${var.env}/terraform.tfstate"
     region = "eu-west-1"
   }
 }
@@ -32,9 +32,11 @@ data "terraform_remote_state" "vpc_infra" {
 data "terraform_remote_state" "backend" {
   backend = "s3"
   config = {
-    bucket = "tela-terraform-remote-state"
-    key    = "tela-backend-repo/${var.env}/terraform.tfstate"
+    bucket = "vera-terraform-remote-state"
+    key    = "vera-backend-repo/${var.env}/terraform.tfstate"
     region = "eu-west-1"
   }
 }
+
+
 

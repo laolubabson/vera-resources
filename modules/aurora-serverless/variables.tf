@@ -19,3 +19,4 @@ variable "skip_final_snapshot" {}
 variable "tags" {}
 variable "min_capacity" {}
 variable "max_capacity" {}
+

@@ -34,3 +34,5 @@ resource "aws_rds_cluster_instance" "aurora_cluster_instance" {
   db_subnet_group_name = aws_rds_cluster.aurora_cluster.db_subnet_group_name
   tags                 = var.tags
 }
+
+

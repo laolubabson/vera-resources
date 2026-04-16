@@ -25,3 +25,5 @@ resource "aws_elasticache_replication_group" "elasticache" {
   tags                       = var.tags
 
 }
+
+

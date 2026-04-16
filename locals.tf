@@ -1,7 +1,7 @@
 locals {
   tags = {
     Environment = var.env
-    Repository  = "tela-resources"
+    Repository  = "vera-resources"
     map-migrated = "migZ10ZHTZ67R"
   }
 
@@ -33,7 +33,7 @@ locals {
 
    # DocumentDB-specific configurations
   docdb = {
-    tela = {
+    vera = {
       cluster_identifier  = "docdb-cluster"  # Base name for the cluster
       instance_identifier = "docdb-instance"  # Base name for instances
       engine_version      = "5.0.0"  # DocumentDB engine version
@@ -54,3 +54,6 @@ locals {
 }
 
 data "aws_availability_zones" "azs" {}
+
+
+

@@ -1,23 +1,23 @@
 data "aws_ssm_parameter" "docdb_username" {
-  name = "/tela/master_username"
+  name = "/vera/master_username"
 }
 
 data "aws_ssm_parameter" "docdb_password" {
-  name = "/tela/master_password"
+  name = "/vera/master_password"
   with_decryption = true
 }
 
 
 
 
-module "tela_documentdb" {
+module "vera_documentdb" {
   source                 = "./modules/documentdb"  # New module path
   cust_name              = var.cust_name
   env                    = var.env
   
   # DocumentDB-specific parameters
-  cluster_identifier     = local.docdb.tela.cluster_identifier 
-  engine_version         = local.docdb.tela.engine_version
+  cluster_identifier     = local.docdb.vera.cluster_identifier 
+  engine_version         = local.docdb.vera.engine_version
   instance_count         = var.instance_count
   instance_class         = var.instance_class
   #database_name          = "${var.cust_name}_hrms_docdb"  # Database name for DocumentDB
@@ -35,8 +35,8 @@ module "tela_documentdb" {
 
 
     parameter_group_family =  "docdb4.0"  # DocumentDB parameter group family
-    instance_identifier =  local.docdb.tela.instance_identifier
-    port                   =  local.docdb.tela.port
+    instance_identifier =  local.docdb.vera.instance_identifier
+    port                   =  local.docdb.vera.port
   
   # Encryption/backups
   storage_encrypted      = var.storage_encrypted
@@ -50,9 +50,12 @@ module "tela_documentdb" {
   cloudwatch_logs_exports = var.cloudwatch_logs_exports
   
   tags                   = merge(local.tags, { 
-    Service = "tela-documentdb" 
+    Service = "vera-documentdb" 
   })
 }
+
+
+
 
 
 

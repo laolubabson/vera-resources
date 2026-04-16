@@ -11,3 +11,6 @@ resource "aws_efs_mount_target" "mount" {
   subnet_id       = var.subnet_id[count.index]
   security_groups = [var.security_group_ids]
 }
+
+
+

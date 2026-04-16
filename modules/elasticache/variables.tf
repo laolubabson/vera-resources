@@ -18,3 +18,4 @@ variable "cluster_mode" {
   default = "disabled"
 }
 variable "tags" {}
+

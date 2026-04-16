@@ -15,3 +15,5 @@ resource "aws_docdb_subnet_group" "docdb_subnet" {
   subnet_ids = local.database_subnet_ids
   tags       = local.tags
 }
+
+
